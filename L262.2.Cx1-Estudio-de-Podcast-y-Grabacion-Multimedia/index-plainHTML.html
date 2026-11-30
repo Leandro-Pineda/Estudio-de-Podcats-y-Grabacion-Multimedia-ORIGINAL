@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio de Podcast y Grabación Multimedia</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #222; }
+    table { border-collapse: collapse; margin-top: 1rem; width: 100%; }
+    th, td { border: 1px solid #bbb; padding: .6rem; text-align: left; }
+    th { background: #eee; }
+    #resumen, #servicio { background: #f7f7f7; border: 1px solid #ccc; margin-top: 1rem; padding: 1rem; }
+    #servicio { max-width: 420px; }
+    label { display: block; margin: .75rem 0 .25rem; }
+    input[type="text"], input[type="number"], select { box-sizing: border-box; padding: .45rem; width: 100%; }
+    button { cursor: pointer; margin-top: .8rem; padding: .55rem .9rem; }
+    #ser_lblError { color: #a00; }
+  </style>
+</head>
+
+<body>
+  <main id="body">
+    <h1>Estudio de Podcast y Grabación Multimedia</h1>
+    <p>Registro de servicios y resumen del estudio</p>
+    <button type="button" id="body_btNuevoServicio">Nuevo servicio</button>
+
+    <table>
+      <thead>
+        <tr><th>Cliente</th><th>Tipo de servicio</th><th>Horas</th><th>Monto</th></tr>
+      </thead>
+      <tbody id="body_listaServicios"></tbody>
+    </table>
+
+    <section id="resumen">
+      <h2>Resumen del estudio</h2>
+      <p>Ingreso total: <strong id="body_lblIngresoTotal">$0.00</strong></p>
+      <p>Promedio de horas reservadas: <strong id="body_lblPromedioHoras">0.00</strong></p>
+      <p>Cliente con mayor volumen de datos: <strong id="body_lblClienteMaxDato">—</strong></p>
+    </section>
+  </main>
+
+  <section id="servicio" hidden>
+    <h2>Registrar servicio</h2>
+    <label for="ser_inNombreCliente">Nombre del cliente</label>
+    <input type="text" id="ser_inNombreCliente" placeholder="Ej.: María" required>
+
+    <label for="ser_inHorasReservadas">Horas reservadas</label>
+    <input type="number" id="ser_inHorasReservadas" min="0.1" step="any" placeholder="Ej.: 2" required>
+
+    <label for="ser_selTipoServicio">Tipo de servicio</label>
+    <select id="ser_selTipoServicio">
+      <option value="estandar">Estándar</option>
+      <option value="video">Video podcast</option>
+      <option value="musical">Producción musical</option>
+    </select>
+
+    <div id="ser_rowEdicionVertical" hidden>
+      <label><input type="checkbox" id="ser_chkEdicionVertical"> Agregar edición de clips verticales ($18)</label>
+    </div>
+    <p id="ser_lblError" role="alert" hidden></p>
+    <button type="button" id="ser_btCancelar">Cancelar</button>
+    <button type="button" id="ser_btAceptar">Registrar</button>
+  </section>
+
+  <script type="module">
+    import cEstudio from "./dist/controllers/cEstudio.js";
+    import cServicio from "./dist/controllers/cServicio.js";
+    import vEstudioPlain from "./dist/views/vEstudioPlain.js";
+    import vServicioPlain from "./dist/views/vServicioPlain.js";
+
+    const vistaEstudio = new vEstudioPlain();
+    const vistaServicio = new vServicioPlain();
+    const controladorServicio = new cServicio(vistaServicio);
+    new cEstudio(vistaEstudio, controladorServicio);
+  </script>
+</body>
+
+</html>
